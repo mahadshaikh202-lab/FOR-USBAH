@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>3 Gifts For Usbah ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #fff7fa, #ffdce8, #ffffff);
+            color: #d6336c;
+            overflow-x: hidden;
+        }
+
+        /* Background glow */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            background: rgba(255, 105, 150, 0.14);
+            filter: blur(90px);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            background: rgba(255, 180, 205, 0.2);
+            filter: blur(90px);
+            border-radius: 50%;
+            bottom: -120px;
+            right: -100px;
+        }
+
+        /* Main */
+
+        .page {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            min-height: 100vh;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .top-text {
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: #a75c77;
+            margin-bottom: 10px;
+            animation: fadeDown 1s ease;
+        }
+
+        h1 {
+            font-size: clamp(35px, 7vw, 60px);
+            margin-bottom: 12px;
+            animation: fadeDown 1.2s ease;
+        }
+
+        .intro {
+            color: #855165;
+            font-size: 16px;
+            margin-bottom: 45px;
+            animation: fadeDown 1.4s ease;
+        }
+
+        /* Gifts */
+
+        .gifts {
+            width: min(1100px, 100%);
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .gift {
+            position: relative;
+            padding: 35px 25px;
+            min-height: 330px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 18px 45px rgba(180,70,110,0.12);
+            backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.4s ease;
+            animation: cardUp 1s ease forwards;
+            opacity: 0;
+        }
+
+        .gift:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .gift:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .gift:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .gift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 55px rgba(180,70,110,0.2);
+        }
+
+        .gift-icon {
+            font-size: 70px;
+            margin-bottom: 20px;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        .gift-number {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #b66a83;
+            margin-bottom: 8px;
+        }
+
+        .gift h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .gift p {
+            color: #855165;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 250px;
+        }
+
+        .open-btn {
+            margin-top: 25px;
+            padding: 12px 27px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff4f87, #d6336c);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 22px rgba(214,51,108,0.25);
+        }
+
+        .open-btn:hover {
+            transform: scale(1.06);
+        }
+
+        /* Bottom */
+
+        .bottom-text {
+            margin-top: 40px;
+            color: #a75c77;
+            font-size: 13px;
+        }
+
+        /* Hearts */
+
+        .heart {
+            position: fixed;
+            bottom: -30px;
+            color: rgba(214,51,108,0.25);
+            font-size: 20px;
+            animation: heartFloat linear infinite;
+            z-index: 1;
+        }
+
+        .heart1 {
+            left: 8%;
+            animation-duration: 8s;
+        }
+
+        .heart2 {
+            left: 45%;
+            animation-duration: 10s;
+            animation-delay: 2s;
+        }
+
+        .heart3 {
+            right: 8%;
+            animation-duration: 7s;
+            animation-delay: 1s;
+        }
+
+        /* Animations */
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes cardUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes iconFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 800px) {
+
+            .gifts {
+                grid-template-columns: 1fr;
+                max-width: 430px;
+            }
+
+            .gift {
+                min-height: 290px;
+            }
+
+            .page {
+                padding-top: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Hearts -->
+
+    <div class="heart heart1">♥</div>
+    <div class="heart heart2">♡</div>
+    <div class="heart heart3">♥</div>
+
+    <main class="page">
+
+        <div class="top-text">
+            MADE JUST FOR YOU ✨
+        </div>
+
+        <h1>3 Little Gifts 🎁</h1>
+
+        <p class="intro">
+            FOR YOU USBAH ❤️
+        </p>
+
+        <section class="gifts">
+
+            <!-- Gift 1 -->
+
+            <div class="gift">
+
+                <div class="gift-icon">💌</div>
+
+                <div class="gift-number">
+                    GIFT 01
+                </div>
+
+                <h2>A Message For You</h2>
+
+                <p>
+                    Some words that I wanted you
+                    to read on your special day.
+                </p>
+
+                <button
+                    class="open-btn"
+                    onclick="openGift('massage.html')">
+                    OPEN 💗
+                </button>
+
+            </div>
+
+
+            <!-- Gift 2 -->
+
+            <div class="gift">
+
+                <div class="gift-icon">📸</div>
+
+                <div class="gift-number">
+                    GIFT 02
+                </div>
+
+                <h2>Our Little Memories</h2>
+
+                <p>
+                    Three special pictures,
+                    one song and lots of memories.
+                </p>
+
+                <button
+                    class="open-btn"
+                    onclick="openGift('memories.html')">
+                    OPEN 📸
+                </button>
+
+            </div>
+
+
+            <!-- Gift 3 -->
+
+            <div class="gift">
+
+                <div class="gift-icon">🎬</div>
+
+                <div class="gift-number">
+                    GIFT 03
+                </div>
+
+                <h2>A Little Surprise</h2>
+
+                <p>
+                    Warning: This one might make
+                    you laugh. 😂
+                </p>
+
+                <button
+                    class="open-btn"
+                    onclick="openGift('video.html')">
+                    OPEN 😂
+                </button>
+
+            </div>
+
+        </section>
+
+        <div class="bottom-text">
+            Made with ❤️ specially for Usbah
+        </div>
+
+    </main>
+
+
+    <script>
+
+        function openGift(page) {
+
+            document.body.style.transition =
+                "opacity 0.6s ease";
+
+            document.body.style.opacity = "0";
+
+            setTimeout(() => {
+
+                window.location.href = page;
+
+            }, 600);
+        }
+
+    </script>
+
+</body>
+</html>

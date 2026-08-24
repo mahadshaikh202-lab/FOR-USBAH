@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Funny Surprise 😂</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family:"Segoe UI",sans-serif;
+    background:linear-gradient(135deg,#fff7fa,#ffdce8,#ffffff);
+    overflow-x:hidden;
+    color:#d6336c;
+    transition:0.7s;
+}
+
+/* Background Glow */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:350px;
+    height:350px;
+    background:rgba(255,105,150,0.14);
+    filter:blur(90px);
+    border-radius:50%;
+    top:-120px;
+    left:-100px;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:350px;
+    height:350px;
+    background:rgba(255,180,205,0.18);
+    filter:blur(90px);
+    border-radius:50%;
+    bottom:-120px;
+    right:-100px;
+}
+
+/* Main */
+
+.container{
+    position:relative;
+    z-index:5;
+    width:min(850px,100%);
+    margin:auto;
+    padding:40px 20px;
+    text-align:center;
+    animation:show 1s ease;
+}
+
+.small{
+    font-size:13px;
+    letter-spacing:3px;
+    color:#a75c77;
+}
+
+h1{
+    font-size:clamp(35px,7vw,55px);
+    margin-top:10px;
+    margin-bottom:15px;
+}
+
+.intro{
+    color:#855165;
+    margin-bottom:35px;
+}
+
+/* Video Card */
+
+.video-box{
+    background:rgba(255,255,255,0.82);
+    padding:15px;
+    border-radius:30px;
+    box-shadow:0 20px 50px rgba(180,70,110,0.15);
+}
+
+video{
+    width:100%;
+    border-radius:20px;
+}
+
+/* Caption */
+
+.caption{
+    margin-top:30px;
+    background:rgba(255,255,255,0.75);
+    padding:25px;
+    border-radius:25px;
+}
+
+.caption h2{
+    margin-bottom:10px;
+}
+
+.caption p{
+    color:#855165;
+    line-height:1.8;
+}
+
+/* Buttons */
+
+.btns{
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:14px 28px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#ff4f87,#d6336c);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+/* Hearts */
+
+.heart{
+    position:fixed;
+    bottom:-30px;
+    color:rgba(214,51,108,0.25);
+    font-size:20px;
+    animation:float linear infinite;
+}
+
+.heart1{
+    left:10%;
+    animation-duration:8s;
+}
+
+.heart2{
+    left:50%;
+    animation-duration:10s;
+    animation-delay:2s;
+}
+
+.heart3{
+    right:10%;
+    animation-duration:7s;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+@keyframes show{
+
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="heart heart1">♥</div>
+<div class="heart heart2">♡</div>
+<div class="heart heart3">♥</div>
+
+<div class="container">
+
+    <div class="small">
+        GIFT 03 • FUNNY SURPRISE
+    </div>
+
+    <h1>A Little Surprise 😂</h1>
+
+    <p class="intro">
+        Warning: This may make you laugh. 😂❤️
+    </p>
+
+    <!-- Video -->
+
+    <div class="video-box">
+
+        <video controls>
+
+            <source src="funny-video.mp4"
+                    type="video/mp4">
+
+        </video>
+
+    </div>
+
+    <!-- Caption -->
+
+    <div class="caption">
+
+        <h2>
+            🎬 This Video Is For You ❤️
+        </h2>
+
+        <p>
+            Because your birthday needed
+            a little madness, a little fun
+            and lots of smiles. 😂💕
+        </p>
+
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="btns">
+
+        <button
+            class="btn"
+            onclick="backGifts()">
+
+            ← Back To Gifts
+
+        </button>
+
+        <button
+            class="btn"
+            onclick="finalMemory()">
+
+            Final Surprise ❤️
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function backGifts(){
+
+    document.body.style.opacity="0";
+
+    setTimeout(()=>{
+
+        window.location.href="gifts.html";
+
+    },700);
+}
+
+function finalMemory(){
+
+    document.body.style.opacity="0";
+
+    setTimeout(()=>{
+
+        window.location.href="final.memorie.html";
+
+    },700);
+}
+
+</script>
+
+</body>
+</html>

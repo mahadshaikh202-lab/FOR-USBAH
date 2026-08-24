@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>One Last Memory ❤️</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: "Segoe UI", sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff7fa,
+                    #ffd9e6,
+                    #ffffff
+                );
+
+            color: #d6336c;
+        }
+
+        /* Background glow */
+
+        body::before {
+            content: "";
+            position: fixed;
+
+            width: 450px;
+            height: 450px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 105, 150, 0.14);
+
+            filter: blur(100px);
+
+            top: -160px;
+            left: -130px;
+
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+
+            width: 450px;
+            height: 450px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 190, 210, 0.18);
+
+            filter: blur(100px);
+
+            bottom: -160px;
+            right: -130px;
+
+            pointer-events: none;
+        }
+
+        /* Main page */
+
+        .page {
+            width: 100%;
+            min-height: 100vh;
+
+            position: relative;
+            z-index: 5;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 35px 20px;
+        }
+
+        .content {
+            width: min(850px, 100%);
+
+            text-align: center;
+
+            animation:
+                pageEnter 1.7s ease forwards;
+        }
+
+        /* Small heading */
+
+        .small-title {
+            font-size: 12px;
+            letter-spacing: 4px;
+
+            color: #a75c77;
+
+            margin-bottom: 10px;
+        }
+
+        /* Main heading */
+
+        h1 {
+            font-size:
+                clamp(30px, 6vw, 52px);
+
+            line-height: 1.15;
+
+            color: #d6336c;
+
+            margin-bottom: 25px;
+        }
+
+        /* Image */
+
+        .memory-wrapper {
+            width: min(620px, 100%);
+
+            margin: 0 auto;
+
+            padding: 9px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255,255,255,0.78);
+
+            box-shadow:
+                0 25px 70px
+                rgba(180,70,110,0.20);
+
+            overflow: hidden;
+        }
+
+        .memory {
+            width: 100%;
+
+            max-height: 55vh;
+
+            object-fit: cover;
+
+            display: block;
+
+            border-radius: 22px;
+
+            animation:
+                slowZoom 12s
+                ease-in-out
+                infinite
+                alternate;
+        }
+
+        /* Paragraph area */
+
+        .message-box {
+
+            width: min(700px, 100%);
+
+            margin: 25px auto 0;
+
+            padding:
+                22px 25px;
+
+            border-radius: 24px;
+
+            background:
+                rgba(255,255,255,0.72);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.9);
+
+            box-shadow:
+                0 15px 40px
+                rgba(180,70,110,0.10);
+
+            backdrop-filter: blur(10px);
+        }
+
+        .message-title {
+
+            color: #d6336c;
+
+            font-size: 18px;
+
+            font-weight: 600;
+
+            margin-bottom: 12px;
+        }
+
+        .final-paragraph {
+
+            color: #704657;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size:
+                clamp(16px, 3vw, 20px);
+
+            line-height: 1.8;
+
+            text-align: center;
+        }
+
+        /* Ending */
+
+        .ending {
+
+            margin-top: 18px;
+
+            color: #a75c77;
+
+            font-size: 14px;
+
+            letter-spacing: 1px;
+        }
+
+        /* Floating hearts */
+
+        .heart {
+
+            position: fixed;
+
+            bottom: -40px;
+
+            color:
+                rgba(214,51,108,0.25);
+
+            font-size: 20px;
+
+            pointer-events: none;
+
+            animation:
+                floatHeart
+                linear
+                infinite;
+        }
+
+        .heart1 {
+            left: 10%;
+            animation-duration: 9s;
+        }
+
+        .heart2 {
+            left: 30%;
+            animation-duration: 11s;
+            animation-delay: 2s;
+        }
+
+        .heart3 {
+            left: 55%;
+            animation-duration: 8s;
+            animation-delay: 1s;
+        }
+
+        .heart4 {
+            right: 12%;
+            animation-duration: 10s;
+            animation-delay: 3s;
+        }
+
+        /* Soft particles */
+
+        .particle {
+
+            position: fixed;
+
+            width: 5px;
+            height: 5px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(214,51,108,0.25);
+
+            animation:
+                particleFloat
+                6s
+                linear
+                infinite;
+
+            pointer-events: none;
+        }
+
+        /* Animations */
+
+        @keyframes pageEnter {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(35px)
+                    scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+        @keyframes slowZoom {
+
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.06);
+            }
+        }
+
+        @keyframes floatHeart {
+
+            0% {
+                transform:
+                    translateY(0)
+                    rotate(0deg);
+
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            100% {
+                transform:
+                    translateY(-110vh)
+                    rotate(15deg);
+
+                opacity: 0;
+            }
+        }
+
+        @keyframes particleFloat {
+
+            0% {
+                transform:
+                    translateY(20px);
+
+                opacity: 0;
+            }
+
+            30% {
+                opacity: 1;
+            }
+
+            100% {
+                transform:
+                    translateY(-100vh);
+
+                opacity: 0;
+            }
+        }
+
+        /* Mobile responsive */
+
+        @media (max-width: 600px) {
+
+            .page {
+                padding:
+                    25px 15px;
+            }
+
+            .small-title {
+                font-size: 10px;
+                letter-spacing: 3px;
+            }
+
+            h1 {
+                font-size: 30px;
+
+                margin-bottom: 18px;
+            }
+
+            .memory-wrapper {
+
+                padding: 7px;
+
+                border-radius: 23px;
+            }
+
+            .memory {
+
+                max-height: 48vh;
+
+                border-radius: 17px;
+            }
+
+            .message-box {
+
+                margin-top: 20px;
+
+                padding:
+                    20px 18px;
+
+                border-radius: 20px;
+            }
+
+            .message-title {
+
+                font-size: 17px;
+            }
+
+            .final-paragraph {
+
+                font-size: 16px;
+
+                line-height: 1.7;
+            }
+
+            .ending {
+
+                margin-top: 15px;
+
+                font-size: 13px;
+            }
+
+            .restart-btn {
+    margin-top: 25px;
+    padding: 18px 45px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff4f87, #d6336c);
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(214, 51, 108, 0.28);
+    transition: 0.3s ease;
+}
+
+.restart-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+
+.restart-btn:active {
+    transform: scale(0.96);
+}
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating hearts -->
+
+    <div class="heart heart1">♥</div>
+    <div class="heart heart2">♡</div>
+    <div class="heart heart3">♥</div>
+    <div class="heart heart4">♡</div>
+
+
+    <!-- Main content -->
+
+    <main class="page">
+
+        <section class="content">
+
+            <div class="small-title">
+                ONE LAST MEMORY ❤️
+            </div>
+
+
+            <h1>
+                And This One Is Special...
+            </h1>
+
+
+            <!-- Final emotional picture -->
+
+            <div class="memory-wrapper">
+
+                <img
+                    src="final.jpeg"
+                    alt="Our special memory"
+                    class="memory">
+
+            </div>
+
+
+            <!-- Your paragraph -->
+
+            <div class="message-box">
+
+                <div class="message-title">
+                    Ek special PICTURE💗
+                </div>
+
+                <p class="final-paragraph">
+
+                   Ye Ek wo wahid picture he jisme ham dono ek sath hain iske  ilawa kisi picture ma ham dono sathh nhi Hain ye picture mere liyee thorii special he isliyee add kia😭 🫠 bakii ye tha ek chota saa gift from MAHAD SHAIKH😎🤏🏻
+kherr again "HAPPY BIRTHDAY MRS USBAH"❤️This is For you❤️ .
+                    
+
+                </p>
+
+            </div>
+
+
+            <!-- Ending -->
+
+            <div class="ending">
+
+                Happy Birthday, Usbah. 🌸
+
+            </div>
+
+
+            <button class="restart-btn" onclick="window.location.href='index.html';">
+    💗 START AGAIN
+</button>
+
+
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        /* Create soft floating particles */
+
+        for (let i = 0; i < 25; i++) {
+
+            const particle =
+                document.createElement("div");
+
+            particle.className =
+                "particle";
+
+            particle.style.left =
+                Math.random() * 100 + "vw";
+
+            particle.style.bottom =
+                Math.random() * 20 + "vh";
+
+            particle.style.animationDelay =
+                Math.random() * 6 + "s";
+
+            document.body.appendChild(
+                particle
+            );
+        }
+
+    </script>
+
+</body>
+</html>

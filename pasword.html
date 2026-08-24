@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>One Little Secret ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #fff5f8, #ffd9e5, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            transition: opacity 0.7s ease;
+        }
+
+        /* Background glow */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            background: rgba(255, 105, 150, 0.16);
+            filter: blur(80px);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            background: rgba(255, 170, 200, 0.18);
+            filter: blur(80px);
+            border-radius: 50%;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        /* Main card */
+        .card {
+            width: min(90%, 430px);
+            padding: 45px 28px;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 5;
+            box-shadow: 0 20px 60px rgba(180, 70, 110, 0.15);
+            backdrop-filter: blur(15px);
+            animation: cardEnter 1s ease;
+        }
+
+        .lock {
+            font-size: 55px;
+            margin-bottom: 15px;
+            animation: lockFloat 2.5s ease-in-out infinite;
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #8d5267;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* Password input */
+        .password-box {
+            width: 100%;
+            padding: 15px 18px;
+            border: 2px solid #f3b5c9;
+            border-radius: 50px;
+            outline: none;
+            text-align: center;
+            font-size: 18px;
+            letter-spacing: 7px;
+            color: #d6336c;
+            background: rgba(255,255,255,0.8);
+            transition: 0.3s;
+        }
+
+        .password-box:focus {
+            border-color: #d6336c;
+            box-shadow: 0 0 20px rgba(214, 51, 108, 0.15);
+        }
+
+        .unlock-btn {
+            margin-top: 20px;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff4f87, #d6336c);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(214, 51, 108, 0.25);
+            transition: 0.3s;
+        }
+
+        .unlock-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        .message {
+            min-height: 24px;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #d6336c;
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            bottom: -40px;
+            color: rgba(214, 51, 108, 0.25);
+            font-size: 22px;
+            animation: floatHeart linear infinite;
+            pointer-events: none;
+        }
+
+        .heart:nth-child(1) {
+            left: 10%;
+            animation-duration: 7s;
+        }
+
+        .heart:nth-child(2) {
+            left: 25%;
+            animation-duration: 9s;
+            animation-delay: 2s;
+        }
+
+        .heart:nth-child(3) {
+            left: 45%;
+            animation-duration: 7s;
+            animation-delay: 1s;
+        }
+
+        .heart:nth-child(4) {
+            left: 65%;
+            animation-duration: 10s;
+            animation-delay: 3s;
+        }
+
+        .heart:nth-child(5) {
+            left: 85%;
+            animation-duration: 8s;
+            animation-delay: 1s;
+        }
+
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes lockFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                padding: 38px 22px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .lock {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Hearts -->
+    <div class="heart">♥</div>
+    <div class="heart">♡</div>
+    <div class="heart">♥</div>
+    <div class="heart">♡</div>
+    <div class="heart">♥</div>
+
+    <!-- Password Card -->
+    <div class="card">
+
+        <div class="lock">🔐</div>
+
+        <h1>A Little Secret...</h1>
+
+        <p class="subtitle">
+            Enter the secret password to unlock your surprise ❤️
+        </p>
+
+        <input
+            type="password"
+            id="password"
+            class="password-box"
+            placeholder="••••"
+            maxlength="4"
+            inputmode="numeric"
+        >
+
+        <br>
+
+        <button class="unlock-btn" onclick="unlock()">
+            UNLOCK ✨
+        </button>
+
+        <div class="message" id="message"></div>
+
+    </div>
+
+    <script>
+
+        function unlock() {
+
+            const password =
+                document.getElementById("password").value;
+
+            const message =
+                document.getElementById("message");
+
+            if (password === "2328") {
+
+                message.innerHTML =
+                    "Correct! Your surprise is opening... 💗";
+
+                document.body.style.opacity = "0";
+
+                setTimeout(() => {
+
+                    window.location.href =
+                        "birthday.html";
+
+                }, 900);
+
+            } else {
+
+                message.innerHTML =
+                    "Nope 😌 Try again, Don! 💕";
+
+                document.getElementById("password").value = "";
+
+            }
+        }
+
+        /* Enter key support */
+        document
+            .getElementById("password")
+            .addEventListener("keydown", function(event) {
+
+                if (event.key === "Enter") {
+                    unlock();
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>

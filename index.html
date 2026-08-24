@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hello Usbah ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #fff5f8, #ffd9e5, #fff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Soft background glow */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: rgba(255, 105, 150, 0.15);
+            filter: blur(80px);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: rgba(255, 180, 205, 0.2);
+            filter: blur(80px);
+            border-radius: 50%;
+            bottom: -120px;
+            right: -100px;
+        }
+
+        /* Main container */
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            padding: 25px;
+            animation: pageEnter 1.5s ease forwards;
+        }
+
+        .hello {
+            font-size: clamp(48px, 12vw, 100px);
+            font-weight: 700;
+            color: #d6336c;
+            letter-spacing: 2px;
+            text-shadow: 0 8px 25px rgba(214, 51, 108, 0.2);
+        }
+
+        .subtitle {
+            margin-top: 12px;
+            font-size: clamp(16px, 4vw, 22px);
+            color: #8d5267;
+            letter-spacing: 1px;
+        }
+
+        /* Start button */
+        .start-btn {
+            margin-top: 45px;
+            padding: 15px 38px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff4f87, #d6336c);
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(214, 51, 108, 0.3);
+            transition: 0.3s ease;
+            animation: buttonPulse 2s infinite;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-5px) scale(1.04);
+            box-shadow: 0 18px 35px rgba(214, 51, 108, 0.4);
+        }
+
+        .start-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            bottom: -40px;
+            color: rgba(214, 51, 108, 0.35);
+            font-size: 22px;
+            animation: floatHeart linear infinite;
+            pointer-events: none;
+        }
+
+        .heart:nth-child(1) {
+            left: 8%;
+            animation-duration: 7s;
+            animation-delay: 1s;
+        }
+
+        .heart:nth-child(2) {
+            left: 20%;
+            animation-duration: 9s;
+            animation-delay: 3s;
+        }
+
+        .heart:nth-child(3) {
+            left: 35%;
+            animation-duration: 6s;
+            animation-delay: 2s;
+        }
+
+        .heart:nth-child(4) {
+            left: 55%;
+            animation-duration: 8s;
+            animation-delay: 4s;
+        }
+
+        .heart:nth-child(5) {
+            left: 72%;
+            animation-duration: 7s;
+            animation-delay: 1s;
+        }
+
+        .heart:nth-child(6) {
+            left: 88%;
+            animation-duration: 10s;
+            animation-delay: 2s;
+        }
+
+        /* Page entrance */
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Button pulse */
+        @keyframes buttonPulse {
+            0%, 100% {
+                box-shadow: 0 12px 30px rgba(214, 51, 108, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 12px 40px rgba(214, 51, 108, 0.55);
+            }
+        }
+
+        /* Hearts animation */
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+
+            .hello {
+                font-size: 52px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .start-btn {
+                margin-top: 35px;
+                padding: 14px 32px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Hearts -->
+    <div class="heart">♥</div>
+    <div class="heart">♡</div>
+    <div class="heart">♥</div>
+    <div class="heart">♡</div>
+    <div class="heart">♥</div>
+    <div class="heart">♡</div>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <h1 class="hello">Hello USBAH</h1>
+
+        <p class="subtitle">
+            I made something special for you... ❤️
+        </p>
+
+        <button class="start-btn" onclick="startSurprise()">
+            START ✨
+        </button>
+
+    </div>
+
+    <script>
+
+       
+            
+                function startSurprise() {
+    document.body.style.transition = "opacity 0.7s ease";
+    document.body.style.opacity = "0";
+
+    setTimeout(() => {
+        window.location.href = "pasword.html";
+    }, 700);
+}
+
+    </script>
+
+</body>
+</html>
